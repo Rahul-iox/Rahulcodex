@@ -1,0 +1,523 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RahulCodeX - Deploy Your Code & Share</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            box-sizing: border-box;
+        }
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .card-hover {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        .fade-in {
+            animation: fadeIn 0.6s ease-in;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .code-editor {
+            font-family: 'Courier New', monospace;
+            background: #1e1e1e;
+            color: #d4d4d4;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <h1 class="text-2xl font-bold text-indigo-600">RahulCodeX</h1>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <button onclick="showPage('home')" class="text-gray-700 hover:text-indigo-600 px-3 py-2 rounded-md">Home</button>
+                    <button onclick="showPage('pricing')" class="text-gray-700 hover:text-indigo-600 px-3 py-2 rounded-md">Pricing</button>
+                    <button onclick="showPage('contact')" class="text-gray-700 hover:text-indigo-600 px-3 py-2 rounded-md">Contact</button>
+                    <button onclick="showPage('login')" class="bg-indigo-600 text-white px-4 py-2 rounded-md hover:bg-indigo-700">Login</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Homepage -->
+    <div id="home-page" class="page">
+        <!-- Hero Section -->
+        <section class="gradient-bg text-white py-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h1 class="text-5xl font-bold mb-6 fade-in">RahulCodeX – Deploy Your Code & Share</h1>
+                <p class="text-xl mb-8 max-w-3xl mx-auto fade-in">RahulCodeX lets students deploy their code and share live websites with friends easily for just ₹50.</p>
+                <div class="space-x-4 fade-in">
+                    <button onclick="showPage('signup')" class="bg-white text-indigo-600 px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition duration-300">Get Started</button>
+                    <button onclick="showPage('login')" class="border-2 border-white text-white px-8 py-3 rounded-lg font-semibold hover:bg-white hover:text-indigo-600 transition duration-300">Login</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="py-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-3xl font-bold text-center mb-12">Why Choose RahulCodeX?</h2>
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="bg-white p-8 rounded-lg shadow-lg card-hover">
+                        <div class="text-indigo-600 text-4xl mb-4">🚀</div>
+                        <h3 class="text-xl font-semibold mb-4">Easy Deployment</h3>
+                        <p class="text-gray-600">Upload your HTML, CSS, and JavaScript files and deploy instantly with just one click.</p>
+                    </div>
+                    <div class="bg-white p-8 rounded-lg shadow-lg card-hover">
+                        <div class="text-indigo-600 text-4xl mb-4">💰</div>
+                        <h3 class="text-xl font-semibold mb-4">Affordable Pricing</h3>
+                        <p class="text-gray-600">Deploy your projects for just ₹50 one-time payment per project. No hidden fees!</p>
+                    </div>
+                    <div class="bg-white p-8 rounded-lg shadow-lg card-hover">
+                        <div class="text-indigo-600 text-4xl mb-4">🔗</div>
+                        <h3 class="text-xl font-semibold mb-4">Share Instantly</h3>
+                        <p class="text-gray-600">Get a unique link to share your deployed website with friends and showcase your work.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Login Page -->
+    <div id="login-page" class="page hidden">
+        <div class="min-h-screen flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
+            <div class="max-w-md w-full space-y-8">
+                <div class="bg-white p-8 rounded-lg shadow-lg">
+                    <h2 class="text-3xl font-bold text-center mb-8">Login to RahulCodeX</h2>
+                    <form onsubmit="handleLogin(event)">
+                        <div class="mb-4">
+                            <label class="block text-gray-700 text-sm font-bold mb-2">Email</label>
+                            <input type="email" required class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        </div>
+                        <div class="mb-6">
+                            <label class="block text-gray-700 text-sm font-bold mb-2">Password</label>
+                            <input type="password" required class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        </div>
+                        <button type="submit" class="w-full bg-indigo-600 text-white py-2 px-4 rounded-md hover:bg-indigo-700 transition duration-300">Login</button>
+                    </form>
+                    <p class="text-center mt-4">Don't have an account? <button onclick="showPage('signup')" class="text-indigo-600 hover:underline">Sign up</button></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Signup Page -->
+    <div id="signup-page" class="page hidden">
+        <div class="min-h-screen flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
+            <div class="max-w-md w-full space-y-8">
+                <div class="bg-white p-8 rounded-lg shadow-lg">
+                    <h2 class="text-3xl font-bold text-center mb-8">Join RahulCodeX</h2>
+                    <form onsubmit="handleSignup(event)">
+                        <div class="mb-4">
+                            <label class="block text-gray-700 text-sm font-bold mb-2">Full Name</label>
+                            <input type="text" required class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        </div>
+                        <div class="mb-4">
+                            <label class="block text-gray-700 text-sm font-bold mb-2">Email</label>
+                            <input type="email" required class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        </div>
+                        <div class="mb-6">
+                            <label class="block text-gray-700 text-sm font-bold mb-2">Password</label>
+                            <input type="password" required class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        </div>
+                        <button type="submit" class="w-full bg-indigo-600 text-white py-2 px-4 rounded-md hover:bg-indigo-700 transition duration-300">Create Account</button>
+                    </form>
+                    <p class="text-center mt-4">Already have an account? <button onclick="showPage('login')" class="text-indigo-600 hover:underline">Login</button></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard -->
+    <div id="dashboard-page" class="page hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <div class="flex justify-between items-center mb-8">
+                <h1 class="text-3xl font-bold">Dashboard</h1>
+                <button onclick="logout()" class="bg-red-500 text-white px-4 py-2 rounded-md hover:bg-red-600">Logout</button>
+            </div>
+
+            <!-- Upload Section -->
+            <div class="bg-white rounded-lg shadow-lg p-6 mb-8">
+                <h2 class="text-2xl font-semibold mb-6">Deploy New Project</h2>
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-gray-700 text-sm font-bold mb-2">Project Name</label>
+                        <input type="text" id="projectName" placeholder="My Awesome Project" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500 mb-4">
+                        
+                        <label class="block text-gray-700 text-sm font-bold mb-2">HTML Code</label>
+                        <textarea id="htmlCode" rows="8" placeholder="Paste your HTML code here..." class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500 code-editor"></textarea>
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 text-sm font-bold mb-2">CSS Code</label>
+                        <textarea id="cssCode" rows="6" placeholder="Paste your CSS code here..." class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500 code-editor mb-4"></textarea>
+                        
+                        <label class="block text-gray-700 text-sm font-bold mb-2">JavaScript Code</label>
+                        <textarea id="jsCode" rows="6" placeholder="Paste your JavaScript code here..." class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500 code-editor"></textarea>
+                    </div>
+                </div>
+                <div class="mt-6 text-center">
+                    <button onclick="showPayment()" class="bg-indigo-600 text-white px-8 py-3 rounded-lg font-semibold hover:bg-indigo-700 transition duration-300">Deploy Project (₹50)</button>
+                </div>
+            </div>
+
+            <!-- Deployed Projects -->
+            <div class="bg-white rounded-lg shadow-lg p-6">
+                <h2 class="text-2xl font-semibold mb-6">Your Deployed Projects</h2>
+                <div id="projectsList" class="space-y-4">
+                    <!-- Sample deployed project -->
+                    <div class="border border-gray-200 rounded-lg p-4 flex justify-between items-center">
+                        <div>
+                            <h3 class="font-semibold">Portfolio Website</h3>
+                            <p class="text-gray-600 text-sm">Deployed on: Dec 15, 2024</p>
+                            <p class="text-indigo-600 text-sm">rahulcodex.com/user123/portfolio</p>
+                        </div>
+                        <div class="space-x-2">
+                            <button onclick="viewProject('portfolio')" class="bg-green-500 text-white px-4 py-2 rounded-md hover:bg-green-600">View</button>
+                            <button onclick="shareProject('portfolio')" class="bg-blue-500 text-white px-4 py-2 rounded-md hover:bg-blue-600">Share</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Payment Page -->
+    <div id="payment-page" class="page hidden">
+        <div class="min-h-screen flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
+            <div class="max-w-md w-full space-y-8">
+                <div class="bg-white p-8 rounded-lg shadow-lg">
+                    <h2 class="text-3xl font-bold text-center mb-8">Complete Payment</h2>
+                    <div class="text-center mb-6">
+                        <div class="text-4xl font-bold text-indigo-600 mb-2">₹50</div>
+                        <p class="text-gray-600">One-time deployment fee</p>
+                    </div>
+                    
+                    <div class="bg-yellow-50 border border-yellow-200 rounded-lg p-4 mb-6">
+                        <p class="text-sm text-yellow-800"><strong>Demo Payment:</strong> This is a sample payment interface. In a real implementation, this would integrate with PhonePe's payment gateway.</p>
+                    </div>
+
+                    <div class="mb-6">
+                        <h3 class="font-semibold mb-3">Payment Details</h3>
+                        <div class="bg-gray-50 p-4 rounded-lg">
+                            <p class="text-sm"><strong>PhonePe UPI ID:</strong> 8260882047</p>
+                            <p class="text-sm"><strong>Project:</strong> <span id="paymentProjectName">New Project</span></p>
+                        </div>
+                    </div>
+
+                    <button onclick="processPayment()" class="w-full bg-indigo-600 text-white py-3 px-4 rounded-md hover:bg-indigo-700 transition duration-300 font-semibold">Pay with PhonePe</button>
+                    <button onclick="showPage('dashboard')" class="w-full mt-3 bg-gray-300 text-gray-700 py-2 px-4 rounded-md hover:bg-gray-400 transition duration-300">Cancel</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pricing Page -->
+    <div id="pricing-page" class="page hidden">
+        <div class="py-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <h1 class="text-4xl font-bold mb-4">Simple, Transparent Pricing</h1>
+                    <p class="text-xl text-gray-600">Deploy your projects affordably</p>
+                </div>
+                
+                <div class="max-w-md mx-auto">
+                    <div class="bg-white rounded-lg shadow-lg p-8 text-center card-hover">
+                        <h2 class="text-2xl font-bold mb-4">Project Deployment</h2>
+                        <div class="text-5xl font-bold text-indigo-600 mb-4">₹50</div>
+                        <p class="text-gray-600 mb-6">One-time per project</p>
+                        <ul class="text-left space-y-3 mb-8">
+                            <li class="flex items-center"><span class="text-green-500 mr-2">✓</span> Deploy HTML, CSS, JS projects</li>
+                            <li class="flex items-center"><span class="text-green-500 mr-2">✓</span> Unique shareable link</li>
+                            <li class="flex items-center"><span class="text-green-500 mr-2">✓</span> 24/7 hosting availability</li>
+                            <li class="flex items-center"><span class="text-green-500 mr-2">✓</span> Easy sharing with friends</li>
+                            <li class="flex items-center"><span class="text-green-500 mr-2">✓</span> No hidden fees</li>
+                        </ul>
+                        <button onclick="showPage('signup')" class="w-full bg-indigo-600 text-white py-3 px-4 rounded-md hover:bg-indigo-700 transition duration-300 font-semibold">Get Started</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact Page -->
+    <div id="contact-page" class="page hidden">
+        <div class="py-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <h1 class="text-4xl font-bold mb-4">Contact Us</h1>
+                    <p class="text-xl text-gray-600">Get in touch with our team</p>
+                </div>
+                
+                <div class="max-w-2xl mx-auto">
+                    <div class="bg-white rounded-lg shadow-lg p-8">
+                        <div class="grid md:grid-cols-2 gap-8">
+                            <div>
+                                <h3 class="text-xl font-semibold mb-4">Get in Touch</h3>
+                                <div class="space-y-4">
+                                    <div class="flex items-center">
+                                        <span class="text-indigo-600 mr-3">📧</span>
+                                        <span>paleirahul5@gmail.com</span>
+                                    </div>
+                                    <div class="flex items-center">
+                                        <span class="text-indigo-600 mr-3">💳</span>
+                                        <span>PhonePe: 8260882047</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div>
+                                <form onsubmit="handleContact(event)">
+                                    <div class="mb-4">
+                                        <label class="block text-gray-700 text-sm font-bold mb-2">Name</label>
+                                        <input type="text" required class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                                    </div>
+                                    <div class="mb-4">
+                                        <label class="block text-gray-700 text-sm font-bold mb-2">Email</label>
+                                        <input type="email" required class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                                    </div>
+                                    <div class="mb-4">
+                                        <label class="block text-gray-700 text-sm font-bold mb-2">Message</label>
+                                        <textarea rows="4" required class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+                                    </div>
+                                    <button type="submit" class="w-full bg-indigo-600 text-white py-2 px-4 rounded-md hover:bg-indigo-700 transition duration-300">Send Message</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Panel -->
+    <div id="admin-page" class="page hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <div class="flex justify-between items-center mb-8">
+                <h1 class="text-3xl font-bold">Admin Panel</h1>
+                <button onclick="logout()" class="bg-red-500 text-white px-4 py-2 rounded-md hover:bg-red-600">Logout</button>
+            </div>
+
+            <!-- Stats Cards -->
+            <div class="grid md:grid-cols-3 gap-6 mb-8">
+                <div class="bg-white p-6 rounded-lg shadow-lg">
+                    <h3 class="text-lg font-semibold text-gray-600">Total Users</h3>
+                    <p class="text-3xl font-bold text-indigo-600">247</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-lg">
+                    <h3 class="text-lg font-semibold text-gray-600">Projects Deployed</h3>
+                    <p class="text-3xl font-bold text-green-600">189</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-lg">
+                    <h3 class="text-lg font-semibold text-gray-600">Total Revenue</h3>
+                    <p class="text-3xl font-bold text-purple-600">₹9,450</p>
+                </div>
+            </div>
+
+            <!-- Recent Users -->
+            <div class="bg-white rounded-lg shadow-lg p-6 mb-8">
+                <h2 class="text-2xl font-semibold mb-6">Recent Users</h2>
+                <div class="overflow-x-auto">
+                    <table class="w-full">
+                        <thead>
+                            <tr class="border-b">
+                                <th class="text-left py-2">Name</th>
+                                <th class="text-left py-2">Email</th>
+                                <th class="text-left py-2">Joined</th>
+                                <th class="text-left py-2">Projects</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="border-b">
+                                <td class="py-2">Amit Sharma</td>
+                                <td class="py-2">amit@example.com</td>
+                                <td class="py-2">Dec 15, 2024</td>
+                                <td class="py-2">2</td>
+                            </tr>
+                            <tr class="border-b">
+                                <td class="py-2">Priya Singh</td>
+                                <td class="py-2">priya@example.com</td>
+                                <td class="py-2">Dec 14, 2024</td>
+                                <td class="py-2">1</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Recent Payments -->
+            <div class="bg-white rounded-lg shadow-lg p-6">
+                <h2 class="text-2xl font-semibold mb-6">Recent Payments</h2>
+                <div class="overflow-x-auto">
+                    <table class="w-full">
+                        <thead>
+                            <tr class="border-b">
+                                <th class="text-left py-2">User</th>
+                                <th class="text-left py-2">Project</th>
+                                <th class="text-left py-2">Amount</th>
+                                <th class="text-left py-2">Date</th>
+                                <th class="text-left py-2">Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="border-b">
+                                <td class="py-2">Amit Sharma</td>
+                                <td class="py-2">Portfolio Site</td>
+                                <td class="py-2">₹50</td>
+                                <td class="py-2">Dec 15, 2024</td>
+                                <td class="py-2"><span class="bg-green-100 text-green-800 px-2 py-1 rounded-full text-xs">Confirmed</span></td>
+                            </tr>
+                            <tr class="border-b">
+                                <td class="py-2">Priya Singh</td>
+                                <td class="py-2">E-commerce Demo</td>
+                                <td class="py-2">₹50</td>
+                                <td class="py-2">Dec 14, 2024</td>
+                                <td class="py-2"><span class="bg-green-100 text-green-800 px-2 py-1 rounded-full text-xs">Confirmed</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentUser = null;
+        let isAdmin = false;
+
+        function showPage(pageId) {
+            // Hide all pages
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => page.classList.add('hidden'));
+            
+            // Show selected page
+            const targetPage = document.getElementById(pageId + '-page');
+            if (targetPage) {
+                targetPage.classList.remove('hidden');
+            }
+        }
+
+        function handleLogin(event) {
+            event.preventDefault();
+            const email = event.target.querySelector('input[type="email"]').value;
+            const password = event.target.querySelector('input[type="password"]').value;
+            
+            // Demo login logic
+            if (email === 'admin@rahulcodex.com' && password === 'admin123') {
+                currentUser = { name: 'Rahul', email: email };
+                isAdmin = true;
+                showPage('admin');
+                alert('Welcome Admin!');
+            } else {
+                currentUser = { name: 'Student', email: email };
+                isAdmin = false;
+                showPage('dashboard');
+                alert('Login successful!');
+            }
+        }
+
+        function handleSignup(event) {
+            event.preventDefault();
+            const name = event.target.querySelector('input[type="text"]').value;
+            const email = event.target.querySelector('input[type="email"]').value;
+            
+            currentUser = { name: name, email: email };
+            isAdmin = false;
+            showPage('dashboard');
+            alert('Account created successfully!');
+        }
+
+        function handleContact(event) {
+            event.preventDefault();
+            alert('Thank you for your message! We will get back to you soon.');
+            event.target.reset();
+        }
+
+        function logout() {
+            currentUser = null;
+            isAdmin = false;
+            showPage('home');
+            alert('Logged out successfully!');
+        }
+
+        function showPayment() {
+            const projectName = document.getElementById('projectName').value;
+            const htmlCode = document.getElementById('htmlCode').value;
+            const cssCode = document.getElementById('cssCode').value;
+            const jsCode = document.getElementById('jsCode').value;
+
+            if (!projectName.trim()) {
+                alert('Please enter a project name');
+                return;
+            }
+
+            if (!htmlCode.trim()) {
+                alert('Please add some HTML code');
+                return;
+            }
+
+            document.getElementById('paymentProjectName').textContent = projectName;
+            showPage('payment');
+        }
+
+        function processPayment() {
+            // Simulate payment processing
+            const projectName = document.getElementById('projectName').value;
+            
+            setTimeout(() => {
+                alert('Payment successful! Your project is being deployed...');
+                
+                // Add project to deployed list
+                const projectsList = document.getElementById('projectsList');
+                const newProject = document.createElement('div');
+                newProject.className = 'border border-gray-200 rounded-lg p-4 flex justify-between items-center';
+                newProject.innerHTML = `
+                    <div>
+                        <h3 class="font-semibold">${projectName}</h3>
+                        <p class="text-gray-600 text-sm">Deployed on: ${new Date().toLocaleDateString()}</p>
+                        <p class="text-indigo-600 text-sm">rahulcodex.com/user123/${projectName.toLowerCase().replace(/\s+/g, '-')}</p>
+                    </div>
+                    <div class="space-x-2">
+                        <button onclick="viewProject('${projectName}')" class="bg-green-500 text-white px-4 py-2 rounded-md hover:bg-green-600">View</button>
+                        <button onclick="shareProject('${projectName}')" class="bg-blue-500 text-white px-4 py-2 rounded-md hover:bg-blue-600">Share</button>
+                    </div>
+                `;
+                projectsList.appendChild(newProject);
+                
+                // Clear form
+                document.getElementById('projectName').value = '';
+                document.getElementById('htmlCode').value = '';
+                document.getElementById('cssCode').value = '';
+                document.getElementById('jsCode').value = '';
+                
+                showPage('dashboard');
+            }, 2000);
+        }
+
+        function viewProject(projectName) {
+            alert(`Opening ${projectName} in a new tab...`);
+            // In real implementation, this would open the deployed project
+        }
+
+        function shareProject(projectName) {
+            const url = `rahulcodex.com/user123/${projectName.toLowerCase().replace(/\s+/g, '-')}`;
+            navigator.clipboard.writeText(url).then(() => {
+                alert(`Project link copied to clipboard: ${url}`);
+            });
+        }
+
+        // Initialize with home page
+        showPage('home');
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'98538e9e4072ff71',t:'MTc1ODg5ODA1My4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
